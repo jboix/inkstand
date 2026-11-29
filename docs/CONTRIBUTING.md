@@ -21,7 +21,7 @@ npm run verify
 ```
 
 | Step                | Tool                 | Checks                                     |
-|---------------------|----------------------|--------------------------------------------|
+| ------------------- | -------------------- | ------------------------------------------ |
 | `npm run lint`      | Biome (`biome.json`) | Formatting, lint rules, complexity limits  |
 | `npm run arch`      | dependency-cruiser   | Layer boundaries, cycles, orphaned parts   |
 | `npm run knip`      | knip                 | Dead code, unused exports and dependencies |
