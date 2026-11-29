@@ -6,6 +6,7 @@
  *   src/views    - controlled views: props in, JSX out.
  *   src/hooks    - optional glue: useState around a machine or an array.
  *   src/index.ts - the facade. Re-exports every part; nothing imports it.
+ *   .vibator     - the project rules. They import no src module.
  * Run with `npm run arch`.
  *
  * @type {import('dependency-cruiser').IConfiguration}

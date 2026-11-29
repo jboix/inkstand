@@ -10,7 +10,8 @@ nvm use           # Node 24, from .nvmrc
 npm install       # dependencies and the git hooks (husky)
 ```
 
-Requirements: Node 22 or later, the version in `.nvmrc` to develop.
+Requirements: Node 22 or later to use inkstand, and the version in `.nvmrc` to develop. vibator
+needs Node 24.
 
 ## Verify
 
@@ -20,20 +21,37 @@ Run the whole gate before committing or sharing code:
 npm run verify
 ```
 
-| Step                | Tool                 | Checks                                     |
-| ------------------- | -------------------- | ------------------------------------------ |
-| `npm run lint`      | Biome (`biome.json`) | Formatting, lint rules, complexity limits  |
-| `npm run arch`      | dependency-cruiser   | Layer boundaries, cycles, orphaned parts   |
-| `npm run knip`      | knip                 | Dead code, unused exports and dependencies |
-| `npm run typecheck` | tsc (`--noEmit`)     | Type errors                                |
-| `npm test`          | `node --test`        | Unit tests                                 |
-| `npm run build`     | tsc                  | The published `dist`, one file per module  |
+| Step                 | Tool                     | Checks                                            |
+| -------------------- | ------------------------ | ------------------------------------------------- |
+| `npm run lint`       | Biome (`biome.json`)     | Formatting, lint rules, complexity limits         |
+| `npm run docs:check` | remark (`.remarkrc.mjs`) | Markdown links                                    |
+| `npm run arch`       | dependency-cruiser       | Layer boundaries, cycles, orphaned parts          |
+| `npm run knip`       | knip                     | Dead code, unused exports and dependencies        |
+| `npm run typecheck`  | tsc (`--noEmit`)         | Type errors                                       |
+| `npm test`           | `node --test`            | Unit tests and rule tests                         |
+| `npm run build`      | tsc                      | The published `dist`, one file per module         |
+| `npm run rules`      | vibator (`.vibator/`)    | Markdown format and accessibility, TSDoc, writing |
+
+`npm run format` applies Biome's formatting. `npm run rules:fix` formats the Markdown.
 
 The git hooks run the same checks: Biome on the staged files at commit, commitlint on the
 message, and the full `verify` before a push.
 
 If `npm run verify` passes, the style is right. Do not argue with a check in a pull
 request; open an issue instead.
+
+## Project rules
+
+A check that no linter provides is a [vibator](https://vibator.dev) rule in `.vibator/`. Each
+rule is one file with a test next to it:
+
+| Rule                  | Checks                                                                   |
+| --------------------- | ------------------------------------------------------------------------ |
+| `markdown-formatted`  | Markdown matches the remark format                                       |
+| `markdown-accessible` | Images have alt text, headings keep their order, links say where they go |
+| `tsdoc-coverage`      | Every function has TSDoc with `@param` and `@returns`                    |
+| `writing-style`       | No em-dashes in docs, comments, or user-facing strings                   |
+| `no-conflict-markers` | No merge conflict markers                                                |
 
 ## Commits
 

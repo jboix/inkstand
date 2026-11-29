@@ -48,15 +48,20 @@
   "scripts": {
     "lint": "biome check .",
     "format": "biome format --write .",
-    "arch": "depcruise src --config .dependency-cruiser.cjs",
+    "arch": "depcruise src .vibator --config .dependency-cruiser.cjs",
     "knip": "knip",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "test": "node --import tsx --test \"src/**/*.test.ts\" \".vibator/*.test.ts\"",
+    "test:rules": "node --import tsx --test \".vibator/*.test.ts\"",
     "test:coverage": "mkdir -p coverage && node --import tsx --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"src/**/*.test.ts\"",
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "demo": "tsx examples/demo.tsx",
     "demo:fullscreen": "tsx examples/demo.tsx --fullscreen",
-    "verify": "npm run lint && npm run arch && npm run knip && npm run typecheck && npm test && npm run build",
+    "docs:check": "remark . --quiet --frail",
+    "docs:format": "remark . --quiet --output",
+    "rules": "vibator",
+    "rules:fix": "vibator --write",
+    "verify": "npm run lint && npm run docs:check && npm run arch && npm run knip && npm run typecheck && npm test && npm run build && npm run rules",
     "prepare": "husky",
     "prepack": "npm run build"
   },
@@ -79,8 +84,13 @@
     "ink": "^7.1.1",
     "knip": "^6.32.2",
     "react": "^19.2.8",
+    "remark": "^15.0.1",
+    "remark-cli": "^12.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-validate-links": "^13.1.0",
     "semantic-release": "^25.0.9",
     "tsx": "^4.20.6",
-    "typescript": "^6"
+    "typescript": "^6",
+    "vibator": "^3.0.0"
   }
 }

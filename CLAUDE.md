@@ -12,13 +12,18 @@ change as the code. Documentation reflects current behavior.
 
 ```sh
 npm install            # install dependencies and the git hooks (husky)
-npm run verify         # the whole gate: lint, arch, knip, typecheck, test, build
+npm run verify         # the whole gate: lint, docs, arch, knip, typecheck, test, build, rules
 npm run lint           # Biome check
 npm run format         # Biome format --write
+npm run docs:check     # remark: Markdown links
+npm run docs:format    # remark: format the Markdown
+npm run rules          # vibator: the project rules in .vibator/
+npm run rules:fix      # vibator: apply the rule fixes (Markdown format)
 npm run arch           # dependency-cruiser layer boundaries
 npm run knip           # dead code, unused exports and dependencies
 npm run typecheck      # tsc --noEmit
-npm test               # unit tests (node --test)
+npm test               # unit tests and rule tests (node --test)
+npm run test:rules     # the rule tests alone
 npm run test:coverage  # the same, writing coverage/lcov.info
 npm run build          # tsc to dist, one file per module
 npm run demo           # examples/demo.tsx
@@ -26,6 +31,11 @@ npm run demo           # examples/demo.tsx
 
 Run a single test file with `node --import tsx --test src/<file>.test.ts`. The demo needs a
 real terminal.
+
+## Project rules
+
+A check that no linter provides is a vibator rule in `.vibator/`. A rule is one file with a
+test next to it. Helpers live in `.vibator/lib/`. vibator needs Node 24 or later.
 
 ## Layout
 
@@ -89,6 +99,7 @@ for a view, because importing a module runs its top level. Read the function col
 ## Style
 
 - Biome owns formatting and lint: single quotes, 2-space indent.
+- remark owns Markdown formatting (`.remarkrc.mjs`). Biome skips Markdown.
 - Conventional Commits, enforced by commitlint. The commit type sets the release bump
   (semantic-release).
 
