@@ -12,7 +12,7 @@ change as the code. Documentation reflects current behavior.
 
 ```sh
 npm install            # install dependencies and the git hooks (husky)
-npm run verify         # the whole gate: lint, docs, arch, knip, typecheck, test, build, rules
+npm run verify         # the whole gate: lint, docs, arch, knip, typecheck, test, build, package, rules
 npm run lint           # Biome check
 npm run format         # Biome format --write
 npm run docs:check     # remark: Markdown links
@@ -26,6 +26,7 @@ npm test               # unit tests and rule tests (node --test)
 npm run test:rules     # the rule tests alone
 npm run test:coverage  # the same, writing coverage/lcov.info
 npm run build          # tsc to dist, one file per module
+npm run package        # publint and attw on the packed package
 npm run demo           # examples/demo.tsx
 ```
 

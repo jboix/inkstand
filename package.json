@@ -61,7 +61,8 @@
     "docs:format": "remark . --quiet --output",
     "rules": "vibator",
     "rules:fix": "vibator --write",
-    "verify": "npm run lint && npm run docs:check && npm run arch && npm run knip && npm run typecheck && npm test && npm run build && npm run rules",
+    "package": "publint && attw --pack . --format table-flipped --no-emoji",
+    "verify": "npm run lint && npm run docs:check && npm run arch && npm run knip && npm run typecheck && npm test && npm run build && npm run package && npm run rules",
     "prepare": "husky",
     "prepack": "npm run build"
   },
@@ -73,6 +74,7 @@
     "diff": "^9.0.0"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@biomejs/biome": "^2.5.9",
     "@commitlint/cli": "^21.2.1",
     "@commitlint/config-conventional": "^21.2.0",
@@ -83,6 +85,7 @@
     "husky": "^9.1.7",
     "ink": "^7.1.1",
     "knip": "^6.32.2",
+    "publint": "^0.3.25",
     "react": "^19.2.8",
     "remark": "^15.0.1",
     "remark-cli": "^12.0.1",

@@ -30,6 +30,7 @@ npm run verify
 | `npm run typecheck`  | tsc (`--noEmit`)         | Type errors                                       |
 | `npm test`           | `node --test`            | Unit tests and rule tests                         |
 | `npm run build`      | tsc                      | The published `dist`, one file per module         |
+| `npm run package`    | publint + attw           | The packed package and its type entry points      |
 | `npm run rules`      | vibator (`.vibator/`)    | Markdown format and accessibility, TSDoc, writing |
 
 `npm run format` applies Biome's formatting. `npm run rules:fix` formats the Markdown.
