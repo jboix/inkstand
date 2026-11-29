@@ -1,13 +1,9 @@
-<div align="center">
+# inkstand
 
 [![Quality](https://github.com/jboix/inkstand/actions/workflows/quality.yml/badge.svg)](https://github.com/jboix/inkstand/actions/workflows/quality.yml)
 [![npm version](https://img.shields.io/npm/v/inkstand)](https://www.npmjs.com/package/inkstand)
 [![node](https://img.shields.io/node/v/inkstand)](https://nodejs.org)
 [![license: MIT](https://img.shields.io/npm/l/inkstand)](./LICENSE)
-
-</div>
-
-# inkstand
 
 inkstand is a toolkit for interactive terminal applications built with
 [Ink](https://github.com/vadimdemedes/ink). It contains useful components like a command
@@ -28,8 +24,8 @@ by step.
 ## Contributing
 
 See the [contributing guide](docs/CONTRIBUTING.md). Participation is governed by the
-[Code of Conduct](docs/CODE_OF_CONDUCT.md). Vulnerabilities go through
-[SECURITY.md](docs/SECURITY.md).
+[Code of Conduct](docs/CODE_OF_CONDUCT.md). Report security problems privately, as the
+[security policy](docs/SECURITY.md) describes.
 
 ## License
 

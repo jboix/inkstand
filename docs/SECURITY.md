@@ -2,19 +2,22 @@
 
 ## Supported Versions
 
-At any given time we support the _latest_ version of inkstand (as reflected in
-the _main_ branch) with security updates.
+The latest release of inkstand gets security updates. Older releases do not.
 
 ## Reporting a Vulnerability
 
-If you think you have found a vulnerability, please report it responsibly. Do
-not create a GitHub issue for a security problem. Instead, open a private
-report through
-[GitHub's advisory form](https://github.com/jboix/inkstand/security/advisories/new).
+Do not open a GitHub issue for a security problem.
+[Report a vulnerability](https://github.com/jboix/inkstand/security/advisories/new) privately on
+GitHub instead. The maintainer answers as soon as possible.
 
-We appreciate any responsible disclosure of vulnerabilities that might impact
-the integrity of our users and their projects. We do not offer bounties, but
-if you wish we will credit you in the release notes.
+Include the output of `npm ls inkstand ink react`, the Node version, the part involved, and
+the steps that reproduce the problem.
 
-Before reporting, make sure you are on the latest version of inkstand and a
-supported Node version (22 or later).
+There are no bounties. If you want, the release notes credit you for the report.
+
+## Scope
+
+inkstand hands text to two host programs. `copyToClipboard` runs the platform clipboard tool,
+or writes an OSC 52 sequence to the terminal. `editText` writes a file in the system temporary
+directory and runs the editor named in `VISUAL` or `EDITOR`. Reports about these handovers, the
+terminal sequences inkstand writes, or the published package are in scope.
