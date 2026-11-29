@@ -94,19 +94,19 @@ render(<App />, { exitOnCtrlC: false });
 The application now echoes every submitted line. Run it and try the editing keys:
 readline-style movement and deletion, and a command history on the arrow keys.
 
-| Keys                         | Effect                                                |
-|------------------------------|-------------------------------------------------------|
-| printable characters         | Insert at the caret.                                  |
-| enter                        | Submit the line and clear the editor.                 |
-| backspace, delete            | Delete before or at the caret.                        |
-| left, right                  | Move the caret one character.                         |
-| ctrl+left, ctrl+right        | Move the caret one word. Meta works too.              |
-| home or ctrl+a, end or ctrl+e | Move the caret to the line start or end.             |
-| ctrl+w                       | Delete the word before the caret.                     |
-| ctrl+u, ctrl+k               | Delete to the line start, or to the line end.         |
-| up, down                     | Browse the history. The line you were typing is kept. |
-| escape                       | Clear the line.                                       |
-| ctrl+c                       | Clear the line. On an empty line, flag the interrupt. |
+| Keys                          | Effect                                                |
+| ----------------------------- | ----------------------------------------------------- |
+| printable characters          | Insert at the caret.                                  |
+| enter                         | Submit the line and clear the editor.                 |
+| backspace, delete             | Delete before or at the caret.                        |
+| left, right                   | Move the caret one character.                         |
+| ctrl+left, ctrl+right         | Move the caret one word. Meta works too.              |
+| home or ctrl+a, end or ctrl+e | Move the caret to the line start or end.              |
+| ctrl+w                        | Delete the word before the caret.                     |
+| ctrl+u, ctrl+k                | Delete to the line start, or to the line end.         |
+| up, down                      | Browse the history. The line you were typing is kept. |
+| escape                        | Clear the line.                                       |
+| ctrl+c                        | Clear the line. On an empty line, flag the interrupt. |
 
 `LineEditor` is a machine: plain TypeScript, immutable, held by your component.
 `editor.key(input, key)` returns the next editor, and the hook stores it with `useState`.
