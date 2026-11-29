@@ -1,5 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["src/index.ts", ".vibator/*.ts"],
-  "project": ["src/**/*.{ts,tsx}", "examples/**/*.tsx", ".vibator/**/*.ts"]
+  "project": ["src/**/*.{ts,tsx}", "examples/**/*.tsx", ".vibator/**/*.ts"],
+  "ignoreDependencies": ["conventional-changelog-conventionalcommits"]
 }
