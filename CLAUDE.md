@@ -23,6 +23,7 @@ npm run arch           # dependency-cruiser layer boundaries
 npm run knip           # dead code, unused exports and dependencies
 npm run typecheck      # tsc --noEmit
 npm test               # unit tests and rule tests (node --test)
+npm run test:unit      # the unit tests alone
 npm run test:rules     # the rule tests alone
 npm run test:coverage  # the same, writing coverage/lcov.info
 npm run build          # tsc to dist, one file per module
@@ -65,6 +66,7 @@ The package ships unbundled ESM, one file per module. `src/` uses `node:` APIs.
 - Tests run on `node --test` through `tsx`. Node strips types but not JSX, so `tsx` loads
   the `.tsx` files. Do not add jest or vitest.
 - TypeScript stays pinned to `^6`. Dependabot ignores the major.
+- `@types/node` follows the Node major in `.nvmrc`. Dependabot ignores the major.
 
 ## Design invariants
 

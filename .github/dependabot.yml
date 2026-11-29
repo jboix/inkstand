@@ -23,8 +23,7 @@ updates:
         patterns: ["*"]
         update-types: ["minor", "patch"]
     ignore:
-      # @types/node majors track the Node major (.nvmrc); bump it only when
-      # the supported runtime floor moves.
+      # @types/node majors track the Node major in .nvmrc. Bump both together.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
       # TypeScript 7 is the native compiler. Staying on 6.x until it is stable

@@ -6,12 +6,11 @@ Conduct](CODE_OF_CONDUCT.md).
 ## Setup
 
 ```sh
-nvm use           # Node 24, from .nvmrc
+nvm use           # Node 26, from .nvmrc
 npm install       # dependencies and the git hooks (husky)
 ```
 
-Requirements: Node 22 or later to use inkstand, and the version in `.nvmrc` to develop. vibator
-needs Node 24.
+Requirements: Node 22 or later to use inkstand, and the version in `.nvmrc` to develop.
 
 ## Verify
 
@@ -34,6 +33,8 @@ npm run verify
 | `npm run rules`      | vibator (`.vibator/`)    | Markdown format and accessibility, TSDoc, writing |
 
 `npm run format` applies Biome's formatting. `npm run rules:fix` formats the Markdown.
+
+CI also builds the package and runs the unit tests on Node 22 and Node 24.
 
 The git hooks run the same checks: Biome on the staged files at commit, commitlint on the
 message, and the full `verify` before a push.
